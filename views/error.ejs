@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حدث خطأ | WASL</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #f7f4fc;
+            color: #30204d;
+        }
+
+        .error-card {
+            width: 90%;
+            max-width: 500px;
+            padding: 45px 30px;
+            text-align: center;
+            background: white;
+            border: 1px solid #e5d8f5;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(75, 45, 110, 0.12);
+        }
+
+        h1 {
+            color: #6b3974;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #8c4e8d;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        a:hover {
+            background: #8b498d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="error-card">
+        <h1>حدث خطأ!</h1>
+
+        <p>
+            <%= typeof message !== 'undefined' && message
+                ? message
+                : 'عذرًا، حدث خطأ أثناء تحميل الصفحة.' %>
+        </p>
+
+        <a href="/">العودة إلى الرئيسية</a>
+    </div>
+
+</body>
+</html>

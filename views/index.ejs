@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASL | وَصْل</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <main>
+
+        <section class="hero-banner">
+            <div class="hero-content"></div>
+        </section>
+
+        <div class="categories">
+            <a href="/set-pref/all" class="category <%= category === 'all' ? 'active' : '' %>">الكل</a>
+            <% for (const [value, label] of categories) { %>
+                <a href="/set-pref/<%= value %>" class="category <%= category === value ? 'active' : '' %>"><%= label %></a>
+            <% } %>
+        </div>
+
+        <div class="events-grid">
+            <% for (const event of events) { %>
+                <article class="event-card" data-category="<%= event.category %>" data-event-id="<%= event.id %>">
+                    <img src="<%= event.image || '/images/wasl-banner.png' %>" alt="">
+                    <div class="event-info">
+                        <span class="event-type"><%= categories.get(event.category) || event.club?.name || 'فعالية طلابية' %></span>
+                        <h3><%= event.title %></h3>
+                        <% if (event.description) { %><p><%= event.description %></p><% } %>
+                        <div class="event-details">
+                            <span class="event-date">
+                                <img src="/images/calendar.png" alt="">
+                                <%= event.date %>
+                            </span>
+                            <% if (event.location) { %>
+                                <span class="event-location">
+                                    <img src="/images/location.png" alt="">
+                                    <%= event.location %>
+                                </span>
+                            <% } %>
+                        </div>
+                        <a href="/events/<%= event.id %>" class="event-button">عرض التفاصيل</a>
+                    </div>
+                </article>
+            <% } %>
+            <% if (!events.length) { %><p>لا توجد فعاليات مطابقة.</p><% } %>
+        </div>
+
+        <% if (feedbackSaved) { %><p role="status" id="feedbackSaved">تم حفظ تقييمك.</p><% } %>
+        <div class="feedback-tab" id="feedbackTab">
+            Feedback
+        </div>
+
+        <form class="feedback-panel" id="feedbackPanel" action="/feedback" method="post">
+            <input type="hidden" name="_token" value="<%= feedbackToken %>">
+            <input type="hidden" name="rating" value="">
+
+            <button type="button" class="feedback-close" id="feedbackClose">×</button>
+
+            <h3>رأيك يهمنا</h3>
+            <p>كيف تقيم تجربتك في منصة وَصْل؟</p>
+
+            <div class="rating-numbers">
+                <button type="button" data-rating="1">1</button>
+                <button type="button" data-rating="2">2</button>
+                <button type="button" data-rating="3">3</button>
+                <button type="button" data-rating="4">4</button>
+                <button type="button" data-rating="5">5</button>
+            </div>
+
+            <textarea
+                id="feedbackComment"
+                name="feedbackComment"
+                maxlength="1000"
+                placeholder="شاركنا رأيك واقتراحاتك..."
+            ></textarea>
+
+            <button class="feedback-submit" type="submit" id="feedbackSubmit">
+                إرسال التقييم
+            </button>
+
+        </form>
+
+    </main>
+
+    <div id="loginBox" class="auth-box" style="display: none;">
+
+        <span class="auth-close" onclick="toggleAuthModal()">×</span>
+
+        <h3>تسجيل الدخول</h3>
+
+        <form id="loginForm" action="/login" method="POST">
+
+            <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="البريد الإلكتروني"
+                required
+            >
+
+            <input
+                type="password"
+                id="loginPassword"
+                name="password"
+                placeholder="كلمة المرور"
+                required
+            >
+
+            <button type="submit">دخول</button>
+
+            <p>
+                ليس لديك حساب؟
+                <span onclick="showCreateAccountForm()">إنشاء حساب</span>
+            </p>
+
+        </form>
+
+    </div>
+
+    <div id="createAccountBox" class="auth-box" style="display: none;">
+
+        <span class="auth-close" onclick="toggleAuthModal()">×</span>
+
+        <h3>إنشاء حساب</h3>
+
+<form id="createAccountForm" action="/register" method="POST">
+            <input
+                type="text"
+                id="newUsername"
+                name="name"
+                placeholder="الاسم الكامل"
+                required
+            >
+
+            <input
+                type="email"
+                id="registerEmail"
+                name="email"
+                placeholder="البريد الإلكتروني"
+                required
+            >
+
+            <input
+                type="password"
+                id="newPassword"
+                name="password"
+                placeholder="كلمة المرور"
+                required
+            >
+
+            <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="تأكيد كلمة المرور"
+                required
+            >
+
+            <button type="submit">إنشاء الحساب</button>
+
+            <p>
+                لديك حساب بالفعل؟
+                <span onclick="showLoginForm()">تسجيل الدخول</span>
+            </p>
+
+        </form>
+
+    </div>
+
+    <div
+        id="wasl-auth-status"
+        data-logged-in="<%= typeof isLoggedIn !== 'undefined' && isLoggedIn ? 'true' : 'false' %>"
+        hidden>
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

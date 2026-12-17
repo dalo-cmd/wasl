@@ -1,0 +1,354 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>إدارة الفعاليات | وَصْل</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8f4f8;
+            color: #593b59;
+        }
+
+        a {
+            text-decoration: none;
+        }
+.dashboard {
+    display: flex;
+    flex-direction: row-reverse;
+    min-height: 100vh;
+}
+
+        .sidebar {
+            width: 220px;
+            background: linear-gradient(180deg, #512d50, #713c68);
+            color: white;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 25px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu a {
+            color: white;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #a65383;
+        }
+
+        .logout {
+            margin-top: auto;
+        }
+
+        .logout a {
+            color: white;
+            display: block;
+            padding: 12px;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 24px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #968397;
+            font-size: 13px;
+        }
+
+        .add-btn {
+            background: #75427d;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .add-btn:hover {
+            background: #593b68;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #347a45;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .events-card {
+            background: white;
+            border: 1px solid #eee5ef;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 3px 12px rgba(75, 43, 75, 0.05);
+        }
+
+        .events-card h3 {
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #eee5f5;
+            color: #654568;
+            padding: 15px 10px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 15px 10px;
+            border-bottom: 1px solid #eee5ef;
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #fcfaff;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .edit-btn {
+            background: #eee5f5;
+            color: #704778;
+            padding: 7px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .delete-btn {
+            background: #f7e8f0;
+            color: #b04470;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: #dfd0e9;
+        }
+
+        .delete-btn:hover {
+            background: #f1d3e0;
+        }
+
+        .empty {
+            padding: 30px;
+            color: #968397;
+        }
+
+        @media (max-width: 800px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .events-card {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 700px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <div class="menu">
+                <a href="/admin/dashboard">الرئيسية</a>
+                <a href="/admin/events" class="active">إدارة الفعاليات</a>
+                <a href="/admin/events/new">إضافة فعالية</a>
+            </div>
+
+            <div class="logout">
+                <a href="/logout">تسجيل الخروج</a>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>إدارة الفعاليات</h1>
+                    <p>عرض وتعديل وحذف الفعاليات الموجودة في المنصة</p>
+                </div>
+
+                <a href="/admin/events/new" class="add-btn">
+                    + إضافة فعالية جديدة
+                </a>
+
+            </div>
+
+            <% if (message) { %>
+                <div class="success-message">
+                    <%= message %>
+                </div>
+            <% } %>
+
+            <div class="events-card">
+
+                <h3>قائمة الفعاليات</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>اسم الفعالية</th>
+                            <th>النادي</th>
+                            <th>التاريخ</th>
+                            <th>الموقع</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (events.length > 0) { %>
+
+                            <% events.forEach((event, index) => { %>
+
+                                <tr>
+
+                                    <td><%= index + 1 %></td>
+
+                                    <td><%= event.title %></td>
+
+                                    <td>
+                                        <%= event.club ? event.club.name : 'غير محدد' %>
+                                    </td>
+
+                                    <td><%= event.date %></td>
+
+                                    <td><%= event.location || 'غير محدد' %></td>
+
+                                    <td>
+
+                                        <div class="actions">
+
+                                            <a href="/admin/events/<%= event.id %>/edit" class="edit-btn">
+                                                تعديل
+                                            </a>
+
+                                            <form action="/admin/events/<%= event.id %>/delete"
+                                                  method="POST"
+                                                  onsubmit="return confirm('هل أنت متأكد من حذف الفعالية؟');">
+
+                                                <input type="hidden"
+                                                       name="_token"
+                                                       value="<%= token %>">
+
+                                                <button type="submit" class="delete-btn">
+                                                    حذف
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        <% } else { %>
+
+                            <tr>
+                                <td colspan="6" class="empty">
+                                    لا توجد فعاليات حالياً.
+                                </td>
+                            </tr>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<header class="header">
+
+    <div class="images">
+
+        <% if (typeof currentUser !== 'undefined' && currentUser) { %>
+
+            <a class="user-icon-button"
+
+               href="<%= currentUser.role === 'admin' ? '/admin/dashboard' : '/student/profile' %>">
+
+                <img src="/images/user.png"
+
+                     alt="الملف الشخصي"
+
+                     class="user-icon">
+
+            </a>
+
+        <% } else { %>
+
+            <button type="button"
+
+                    class="user-icon-button"
+
+                    onclick="toggleAuthModal()">
+
+                <img src="/images/user.png"
+
+                     alt="تسجيل الدخول"
+
+                     class="user-icon">
+
+            </button>
+
+        <% } %>
+
+    </div>
+
+    <div class="logo">
+
+        WASL
+
+    </div>
+
+    <div class="o3">
+
+        <form class="search-box" action="/" method="get" role="search">
+
+            <input
+
+                type="search"
+
+                id="searchBox"
+
+                name="q"
+
+                maxlength="120"
+
+                value="<%= typeof q === 'string' ? q : '' %>"
+
+                placeholder="ابحث عن فعالية"
+
+                aria-label="ابحث عن فعالية">
+
+            <button
+
+                type="submit"
+
+                class="search-icon"
+
+                aria-label="بحث"
+
+                style="border:0;background:transparent;flex:none;">
+
+                <img src="/images/search.png"
+
+                     alt=""
+
+                     style="width:100%;">
+
+            </button>
+
+        </form>
+
+    </div>
+
+</header>

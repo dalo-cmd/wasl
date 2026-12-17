@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيلاتي</title>
+
+    <style>
+        :root {
+            --primary: #542c50;
+            --primary-dark: #3e203d;
+            --primary-light: #76516f;
+            --primary-soft: #eee5ed;
+            --background: #faf8fa;
+            --border: #eadfe9;
+            --text: #493b48;
+            --muted: #968995;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .registrations-header {
+            height: 78px;
+            background: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 0 5%;
+            color: white;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 42px;
+        }
+
+        .header-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .header-nav a:hover {
+            color: #d8c2d5;
+        }
+
+        .registrations-layout {
+            max-width: 1500px;
+            margin: 25px auto;
+            padding: 0 25px;
+
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 260px;
+            gap: 22px;
+            align-items: start;
+
+            direction: ltr;
+        }
+
+        .registrations-content,
+        .registrations-sidebar {
+            direction: rtl;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            box-shadow: 0 4px 18px rgba(62, 32, 61, .06);
+        }
+
+        .registrations-content {
+            grid-column: 1;
+            grid-row: 1;
+            padding: 25px;
+            min-width: 0;
+        }
+        .registrations-sidebar {
+            grid-column: 2;
+            grid-row: 1;
+            padding: 18px 13px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 14px 13px;
+            margin-bottom: 6px;
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 13px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 15px 5px;
+        }
+
+        .logout-link {
+            color: #87505e;
+        }
+
+        .logout-link:hover {
+            background: #f7e9ec;
+            color: #873d50;
+        }
+
+        .registrations-tools {
+            display: grid;
+            grid-template-columns: 1fr 210px 1fr;
+            gap: 15px;
+            align-items: center;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-bottom: 22px;
+        }
+
+        .registration-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 25px;
+            padding: 10px 14px;
+            width: fit-content;
+            font-size: 12px;
+        }
+
+        .registration-count img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+        }
+
+        .registrations-tools select,
+        .registrations-tools input {
+            width: 100%;
+            height: 42px;
+            padding: 0 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: var(--primary-dark);
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .registrations-tools input:focus,
+        .registrations-tools select:focus {
+            border-color: var(--primary-light);
+        }
+
+        .registrations-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .registrations-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .registrations-table thead {
+            background: var(--primary-soft);
+        }
+
+        .registrations-table th {
+            color: var(--primary-dark);
+            padding: 15px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .registrations-table td {
+            padding: 12px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .event-name-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: right;
+            min-width: 150px;
+        }
+
+        .event-name-content > img {
+            width: 65px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .event-name-content strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .event-name-content span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .table-detail {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+            color: var(--text);
+        }
+
+        .table-detail img {
+            width: 17px;
+            height: 17px;
+            object-fit: contain;
+        }
+
+        .registration-status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #e5f2e8;
+            color: #287844;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .details-action {
+            display: inline-block;
+            padding: 7px 12px;
+            border: 1px solid var(--primary-light);
+            border-radius: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 11px;
+            white-space: nowrap;
+            transition: .3s;
+        }
+
+        .details-action:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .empty-table {
+            color: var(--muted);
+            padding: 30px !important;
+        }
+
+        .registrations-empty {
+            margin-top: 25px;
+            padding: 25px;
+            text-align: center;
+            background: #faf7fa;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+        }
+
+        .empty-icon img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .registrations-empty h3 {
+            color: var(--primary-dark);
+            font-size: 17px;
+            margin: 10px 0;
+        }
+
+        .registrations-empty p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 18px;
+        }
+
+        .explore-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 11px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .explore-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .registrations-layout {
+                grid-template-columns: 1fr;
+                direction: rtl;
+            }
+
+            .registrations-sidebar {
+                grid-column: 1;
+                grid-row: 1;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                align-items: center;
+            }
+
+            .registrations-content {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .sidebar-divider {
+                display: none;
+            }
+        }
+        @media (max-width: 650px) {
+            .registrations-header {
+                height: 65px;
+                padding: 12px 18px;
+            }
+
+            .header-nav {
+                gap: 25px;
+            }
+
+            .header-nav a {
+                font-size: 12px;
+            }
+
+            .registrations-layout {
+                padding: 0 12px;
+                margin: 15px auto;
+            }
+
+            .registrations-content {
+                padding: 14px;
+            }
+
+            .registrations-tools {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-count {
+                width: auto;
+                justify-content: center;
+            }
+
+            .registrations-table {
+                min-width: 700px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <header class="registrations-header">
+
+        <nav class="header-nav">
+            <a href="/">الرئيسية</a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="registrations-layout">
+
+        <section class="registrations-content">
+
+            <div class="registrations-tools">
+
+                <div class="registration-count">
+                    <img src="/images/calendar.png" alt="">
+                    عدد التسجيلات:
+                    <%= typeof registrations !== 'undefined' ? registrations.length : 0 %>
+                </div>
+
+                <select id="registrationFilter">
+                    <option value="all">جميع الحالات</option>
+                    <option value="registered">مسجل</option>
+                </select>
+
+                <input
+                    type="search"
+                    id="registrationSearch"
+                    placeholder="ابحث في تسجيلاتي..."
+                >
+
+            </div>
+
+
+            <div class="registrations-table-wrapper">
+
+                <table class="registrations-table">
+
+                    <thead>
+                        <tr>
+                            <th>الفعالية</th>
+                            <th>التاريخ</th>
+                            <th>الموقع</th>
+                            <th>حالة التسجيل</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% if (typeof registrations !== 'undefined' && registrations.length > 0) { %>
+
+                            <% registrations.forEach((registration) => {
+                                const event = registration.event || registration;
+                                const title = event.title || event.name || 'فعالية';
+                                const date = event.date || registration.date || 'غير محدد';
+                                const location = event.location || 'غير محدد';
+                            %>
+
+                                <tr class="registration-row">
+
+                                    <td>
+                                        <div class="event-name-content">
+
+                                            <img
+                                                src="<%= event.image || '/images/dataanalysis.png' %>"
+                                                alt="صورة الفعالية"
+                                            >
+
+                                            <div>
+                                                <strong><%= title %></strong>
+                                                <span><%= event.category || 'فعالية طلابية' %></span>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="table-detail">
+                                            <img src="/images/calendar.png" alt="">
+                                            <%= date %>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="table-detail">
+                                            <img src="/images/Location.png" alt="">
+                                            <%= location %>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <span class="registration-status">مسجل</span>
+                                    </td>
+
+                                    <td>
+                                        <a
+                                            href="<%= event.id ? '/events/' + event.id : '#' %>"
+                                            class="details-action"
+                                        >عرض التفاصيل</a>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        <% } else { %>
+
+                            <tr>
+                                <td colspan="5" class="empty-table">
+                                    لا توجد تسجيلات حتى الآن.
+                                </td>
+                            </tr>
+
+                        <% } %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <% if (typeof registrations !== 'undefined' && registrations.length === 0) { %>
+
+                <div class="registrations-empty">
+
+                    <div class="empty-icon">
+                        <img src="/images/calendar.png" alt="">
+                    </div>
+
+                    <h3>لا توجد تسجيلات حتى الآن</h3>
+
+                    <p>اكتشف الفعاليات المتاحة وسجل في الأنشطة التي تهمك.</p>
+
+                    <a href="/" class="explore-button">
+                        استكشف الفعاليات
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <aside class="registrations-sidebar">
+
+            <a href="/student/profile" class="sidebar-link">
+                الملف الشخصي
+            </a>
+
+            <a href="/student/registrations" class="sidebar-link active">
+                تسجيلاتي
+            </a>
+            
+<a href="/student/profile#favorites" class="sidebar-link">
+    المفضلة
+</a>
+
+            <div class="sidebar-divider"></div>
+
+            <a href="/logout" class="sidebar-link logout-link">
+                تسجيل الخروج
+            </a>
+
+        </aside>
+
+    </main>
+
+
+    <script>
+
+        const searchInput = document.getElementById('registrationSearch');
+        const rows = document.querySelectorAll('.registration-row');
+        const filterSelect = document.getElementById('registrationFilter');
+
+        function filterRegistrations() {
+
+            const searchValue = searchInput.value.trim().toLowerCase();
+            const filterValue = filterSelect.value;
+
+            rows.forEach((row) => {
+
+                const matchesSearch =
+                    row.textContent.toLowerCase().includes(searchValue);
+
+                const matchesStatus =
+                    filterValue === 'all' || filterValue === 'registered';
+
+                row.style.display =
+                    matchesSearch && matchesStatus ? '' : 'none';
+
+            });
+        }
+
+        searchInput.addEventListener('input', filterRegistrations);
+        filterSelect.addEventListener('change', filterRegistrations);
+
+    </script>
+
+</body>
+</html>

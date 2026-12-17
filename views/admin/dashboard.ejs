@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: #f8f4f8;
+            color: #482d48;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+        }
+
+        .page-heading {
+            margin: 5px 3px 15px;
+        }
+
+        .page-heading h2 {
+            font-size: 19px;
+            font-weight: 800;
+            color: #593b59;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #eee5ef;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 9px rgba(75, 43, 75, .05);
+        }
+
+        .stat-info h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #3f2d43;
+        }
+
+        .stat-info p {
+            font-size: 10px;
+            color: #8b788c;
+            margin-top: 2px;
+        }
+
+        .stat-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            font-size: 0;
+        }
+
+        .stat-icon svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+
+        .pink {
+            background: #f7e8f0;
+            color: #a45183;
+        }
+
+        .purple {
+            background: #eee5f5;
+            color: #85559c;
+        }
+
+        .blue {
+            background: #e5eff9;
+            color: #557da8;
+        }
+
+        .orange {
+            background: #fff0df;
+            color: #bd803d;
+        }
+
+        .middle {
+            display: grid;
+            grid-template-columns: 28% minmax(0, 1fr);
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+
+        .bottom {
+            display: grid;
+            grid-template-columns: 28% minmax(0, 1fr);
+            gap: 12px;
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #eee5ef;
+            border-radius: 12px;
+            padding: 12px;
+            min-width: 0;
+            box-shadow: 0 3px 9px rgba(75, 43, 75, .04);
+        }
+
+        .panel-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 11px;
+        }
+
+        .panel-title h3 {
+            font-size: 12px;
+            font-weight: 800;
+            color: #654568;
+        }
+
+        .panel-title a {
+            font-size: 10px;
+            color: #92547e;
+        }
+
+        .rating-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 13px;
+            min-height: 150px;
+        }
+
+        .rating-circle {
+            width: 112px;
+            height: 112px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                #9857b2 0% var(--rating-progress),
+                #eee5f1 var(--rating-progress) 100%
+            );
+            display: grid;
+            place-items: center;
+        }
+
+        .rating-inner {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rating-inner strong {
+            font-size: 23px;
+            color: #593d65;
+        }
+
+        .rating-inner span {
+            font-size: 9px;
+            color: #907f94;
+        }
+
+        .rating-details {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .rating-details p {
+            font-size: 10px;
+            color: #8b788c;
+        }
+
+        .rating-details strong {
+            font-size: 13px;
+            color: #593d65;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .event-card {
+            border: 1px solid #eee5ef;
+            border-radius: 9px;
+            padding: 7px;
+            min-width: 0;
+            background: #fff;
+        }
+
+        .event-image {
+            width: 100%;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #f0e8f1;
+        }
+
+        .event-card h4 {
+            font-size: 10px;
+            color: #553b59;
+            margin: 6px 0 4px;
+            line-height: 1.7;
+        }
+
+        .event-card p {
+            font-size: 9px;
+            color: #8b788c;
+            margin-top: 3px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #f0e5f2;
+            color: #85558e;
+            border-radius: 12px;
+            padding: 2px 7px;
+            font-size: 9px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px 8px;
+            color: #a18fa2;
+            font-size: 11px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .action-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 8px;
+            border-radius: 8px;
+            background: #f0e4f3;
+            color: #704778;
+            font-size: 10px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .action-link:hover {
+            background: #e7d6ed;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        th {
+            background: #f2e8f1;
+            color: #684766;
+            padding: 9px 6px;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 9px 6px;
+            border-bottom: 1px solid #f0e9f0;
+            color: #67556a;
+            white-space: nowrap;
+        }
+
+        .student-name {
+            font-weight: 700;
+            color: #543c58;
+        }
+
+        .rating-value {
+            color: #9b6b32;
+            font-weight: 700;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e6f2e7;
+            color: #54835a;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+        }
+
+        .sidebar {
+            width: 175px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #512d50, #713c68);
+            color: white;
+            padding: 17px 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 10px 9px;
+            border-radius: 8px;
+            color: #f6edf5;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #a65383;
+            color: #fff;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,.17);
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            padding: 10px 9px;
+            font-size: 11px;
+            color: #f6edf5;
+        }
+
+        @media (min-width: 1200px) {
+            .main {
+                padding: 17px;
+            }
+
+            .event-image {
+                height: 75px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 155px;
+            }
+
+            .middle,
+            .bottom {
+                grid-template-columns: 1fr;
+            }
+
+            .rating-content {
+                min-height: 125px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .dashboard {
+                flex-direction: column-reverse;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 9px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                margin-top: 0;
+            }
+
+            .sidebar-bottom {
+                margin-top: 8px;
+            }
+
+            .main {
+                padding: 10px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .events-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .event-image {
+                height: 75px;
+            }
+
+            .table-wrap table {
+                min-width: 570px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<%
+    const dashboardStats = typeof stats !== 'undefined' && stats ? stats : {};
+    const eventList = typeof events !== 'undefined' && Array.isArray(events) ? events : [];
+    const registrationList = typeof registrations !== 'undefined' && Array.isArray(registrations) ? registrations : [];
+    const feedbackList = typeof feedbacks !== 'undefined' && Array.isArray(feedbacks) ? feedbacks : [];
+
+    const averageRating = Number(dashboardStats.rating || 0);
+    const ratingProgress = Math.min(averageRating / 5 * 100, 100);
+%>
+
+<div class="dashboard">
+
+    <main class="main">
+
+        <div class="page-heading">
+            <h2>لوحة التحكم</h2>
+        </div>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3><%= dashboardStats.events ?? 0 %></h3>
+                    <p>إجمالي الفعاليات</p>
+                </div>
+                <div class="stat-icon pink">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M7 3v4M17 3v4M3 10h18"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3><%= dashboardStats.registrations ?? 0 %></h3>
+                    <p>إجمالي التسجيلات</p>
+                </div>
+                <div class="stat-icon purple">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3"/>
+                        <path d="M3 20v-2a6 6 0 0 1 12 0v2M17 8h4M19 6v4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>
+                        <%= dashboardStats.rating != null ? averageRating.toFixed(1) + ' / 5' : '—' %>
+                    </h3>
+                    <p>متوسط التقييمات</p>
+                </div>
+                <div class="stat-icon orange">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3><%= dashboardStats.students ?? 0 %></h3>
+                    <p>إجمالي المستخدمين</p>
+                </div>
+                <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3"/>
+                        <path d="M3 20v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 1 0 0-6"/>
+                    </svg>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="middle">
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>إحصائيات التقييم</h3>
+                </div>
+
+                <div class="rating-content">
+
+                    <div class="rating-circle"
+                         style="--rating-progress: <%= ratingProgress %>%">
+
+                        <div class="rating-inner">
+                            <strong>
+                                <%= dashboardStats.rating != null ? averageRating.toFixed(1) : '—' %>
+                            </strong>
+                            <span>من 5</span>
+                        </div>
+
+                    </div>
+
+                    <div class="rating-details">
+                        <p>إجمالي التقييمات</p>
+                        <strong><%= dashboardStats.feedbackCount ?? feedbackList.length %></strong>
+
+                        <p>متوسط تقييم المنصة</p>
+                        <strong>
+                            <%= dashboardStats.rating != null ? averageRating.toFixed(1) + ' من 5' : 'لا توجد تقييمات' %>
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>الفعاليات</h3>
+                    <a href="/admin/events">عرض جميع الفعاليات</a>
+                </div>
+
+                <div class="events-grid">
+
+                    <% if (eventList.length > 0) { %>
+
+                        <% eventList.forEach(event => { %>
+
+                            <div class="event-card">
+
+                                <% if (event.image) { %>
+                                    <img class="event-image"
+                                         src="<%= event.image %>"
+                                         alt="صورة الفعالية">
+                                <% } else { %>
+                                    <div class="event-image"></div>
+                                <% } %>
+
+                                <h4><%= event.title || event.name || '—' %></h4>
+
+                                <span class="category">
+                                    <%= event.category || '—' %>
+                                </span>
+
+                                <p><%= event.date || '—' %></p>
+                                <p><%= event.location || '—' %></p>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <div class="empty" style="grid-column: 1 / -1;">
+                            لا توجد فعاليات لعرضها حاليًا.
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel" id="feedback">
+            <div class="panel-title"><h3>التقييمات والملاحظات</h3></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>المستخدم</th><th>التقييم</th><th>الملاحظة</th></tr></thead>
+                    <tbody>
+                        <% for (const item of feedbackList) { %>
+                            <tr>
+                                <td><%= item.author?.name || 'مستخدم' %></td>
+                                <td><%= item.rating %> / 5</td>
+                                <td><%= item.comment %></td>
+                            </tr>
+                        <% } %>
+                        <% if (!feedbackList.length) { %>
+                            <tr><td colspan="3" class="empty">لا توجد تقييمات حتى الآن.</td></tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="bottom">
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>إجراءات سريعة</h3>
+                </div>
+
+                <div class="actions">
+<a href="/admin/events/new" class="action-link">
+    إضافة فعالية جديدة
+</a>
+                    <a href="/admin/feedback" class="action-link">
+                        عرض التقييمات
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-title">
+                    <h3>آخر التسجيلات</h3>
+                    <a href="/admin/registrations">عرض جميع التسجيلات</a>
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الطالب</th>
+                                <th>الفعالية</th>
+                                <th>التقييم</th>
+                                <th>تاريخ التسجيل</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% if (registrationList.length > 0) { %>
+
+                                <% registrationList.slice(0, 5).forEach((item, index) => { %>
+
+                                    <tr>
+                                        <td><%= index + 1 %></td>
+
+                                        <td class="student-name">
+                                            <%= item.user?.name || item.student?.name || '—' %>
+                                        </td>
+
+                                        <td>
+                                            <%= item.event?.title || item.event?.name || '—' %>
+                                        </td>
+
+                                        <td>
+                                            <% if (item.feedback?.rating != null) { %>
+                                                <span class="rating-value">
+                                                    <%= item.feedback.rating %> / 5
+                                                </span>
+                                            <% } else if (item.rating != null) { %>
+                                                <span class="rating-value">
+                                                    <%= item.rating %> / 5
+                                                </span>
+                                            <% } else { %>
+                                                —
+                                            <% } %>
+                                        </td>
+
+                                        <td>
+                                            <%= item.createdAt
+                                                ? new Date(item.createdAt).toLocaleDateString('ar-SA')
+                                                : '—' %>
+                                        </td>
+                                    </tr>
+
+                                <% }) %>
+
+                            <% } else { %>
+
+                                <tr>
+                                    <td colspan="5" class="empty">
+                                        لا توجد تسجيلات لعرضها حاليًا.
+                                    </td>
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <aside class="sidebar">
+
+        <nav class="menu">
+
+            <a href="/admin/dashboard" class="active">
+                الرئيسية
+            </a>
+
+            <a href="/admin/events">
+                إدارة الفعاليات
+            </a>
+
+            <a href="/admin/feedback">
+                التقييمات والملاحظات
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/admin/settings">
+                الإعدادات
+            </a>
+
+            <a href="/logout">
+                تسجيل الخروج
+            </a>
+
+        </div>
+
+    </aside>
+
+</div>
+
+</body>
+</html>

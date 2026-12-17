@@ -1,0 +1,82 @@
+[
+  {
+    "title": "ورشة تحليل البيانات",
+    "description": "تعرّف على أساسيات تحليل البيانات واستخراج المعلومات.",
+    "date": "2027-01-05",
+    "location": "ينبع",
+    "category": "technical",
+    "image": "/images/data-analysis.png"
+  },
+  {
+    "title": "البرمجة وتطوير التطبيقات",
+    "description": "تعلّم أساسيات البرمجة وتطوير التطبيقات الحديثة.",
+    "date": "2027-01-07",
+    "location": "ينبع",
+    "category": "technical",
+    "image": "/images/programming.png"
+  },
+  {
+    "title": "مسابقة ركوب الخيل",
+    "description": "منافسة رياضية لاستعراض مهارات الفروسية.",
+    "date": "2027-01-09",
+    "location": "ينبع",
+    "category": "sports",
+    "image": "/images/horse-riding.png"
+  },
+  {
+    "title": "بطولة كرة القدم",
+    "description": "شارك في بطولة كرة القدم واختبر مهاراتك الرياضية.",
+    "date": "2027-01-11",
+    "location": "ينبع",
+    "category": "sports",
+    "image": "/images/football.png"
+  },
+  {
+    "title": "حملة التبرع بالدم",
+    "description": "ساهم في إنقاذ الأرواح من خلال التبرع بالدم.",
+    "date": "2027-01-13",
+    "location": "ينبع",
+    "category": "volunteer",
+    "image": "/images/blood-donation.png"
+  },
+  {
+    "title": "حملة التشجير",
+    "description": "شارك في زيادة المساحات الخضراء والمحافظة على البيئة.",
+    "date": "2027-01-15",
+    "location": "ينبع",
+    "category": "volunteer",
+    "image": "/images/tree-planting.png"
+  },
+  {
+    "title": "الاستعداد للمقابلات الوظيفية",
+    "description": "تعلّم مهارات اجتياز المقابلات الوظيفية بنجاح.",
+    "date": "2027-01-17",
+    "location": "ينبع",
+    "category": "professional",
+    "image": "/images/interview-preparation.png"
+  },
+  {
+    "title": "جلسة الإرشاد المهني",
+    "description": "اكتشف مسارك المهني وتعرّف على فرص المستقبل.",
+    "date": "2027-01-19",
+    "location": "ينبع",
+    "category": "professional",
+    "image": "/images/career-guidance.png"
+  },
+  {
+    "title": "ورشة الرسم",
+    "description": "عبّر عن إبداعك وتعلّم أساسيات الرسم الفني.",
+    "date": "2027-01-21",
+    "location": "ينبع",
+    "category": "art",
+    "image": "/images/drawing-workshop.png"
+  },
+  {
+    "title": "مسابقة التصوير",
+    "description": "أظهر إبداعك في التقاط أجمل اللحظات والصور.",
+    "date": "2027-01-23",
+    "location": "ينبع",
+    "category": "art",
+    "image": "/images/photography.png"
+  }
+]

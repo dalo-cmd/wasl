@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= event.title %> | WASL</title>
+    <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="details-page">
+
+        <div class="breadcrumb">
+            <a href="/">الرئيسية</a>
+            <span>‹</span>
+            <a href="/">الفعاليات</a>
+            <span>‹</span>
+            <span>تفاصيل الفعالية</span>
+        </div>
+
+        <section class="details-container">
+
+            <div class="details-poster">
+
+               
+                <img src="<%= event.image || '/images/wasl-banner.png' %>" alt="">
+
+                <div class="poster-footer">
+                    <span><%= event.date %></span>
+                    <span><%= event.location || 'غير محدد' %></span>
+                </div>
+
+            </div>
+
+            <div class="details-content">
+
+                <span class="details-badge"><%= categoryLabel || 'فعالية طلابية' %></span>
+
+                <h1><%= event.title %></h1>
+
+
+                <div class="details-info">
+
+                    <div class="info-item">
+                        <span>التاريخ</span>
+                        <strong><%= event.date %></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>الموقع</span>
+                        <strong><%= event.location || 'غير محدد' %></strong>
+                    </div>
+
+                </div>
+
+                <div class="description-section">
+                    <h2>وصف الفعالية</h2>
+
+                    <p><%= event.description || 'لا يوجد وصف إضافي.' %></p>
+                </div>
+
+                <div class="organizer-box">
+
+                    <div>
+                        <span>الجهة المنظمة</span>
+                        <strong><%= event.club?.name || 'غير محدد' %></strong>
+                    </div>
+
+                    <div class="organizer-logo">
+                        وَصْل
+                        <small>WASL</small>
+                    </div>
+
+                </div>
+
+                <div class="details-actions">
+
+                    <% if (registration) { %>
+                        <p role="status"><%= registeredNow ? 'تم تسجيلك في الفعالية.' : 'أنت مسجل في هذه الفعالية.' %></p>
+                        <a href="/student/registrations">عرض تسجيلاتي</a>
+                    <% } else if (canRegister) { %>
+                        <form action="/events/<%= event.id %>/register" method="post">
+                            <input type="hidden" name="_token" value="<%= token %>">
+                            <button type="submit" class="register-button">التسجيل في الفعالية</button>
+                        </form>
+                    <% } else if (!isLoggedIn) { %>
+                        <a href="/login" class="register-button">سجّلي الدخول للتسجيل</a>
+                    <% } %>
+
+                    <a href="/" class="back-button">
+                        العودة للفعاليات
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script src="/js/script.js"></script>
+
+</body>
+</html>

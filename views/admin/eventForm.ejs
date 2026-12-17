@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة فعالية جديدة | WASL</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: #f8f4f8;
+            color: #482d48;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .heading-info h2 {
+            color: #593b59;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .heading-info p {
+            color: #968397;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .back-btn {
+            background: #eee5f5;
+            color: #704778;
+            padding: 9px 17px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-card {
+            background: #fff;
+            border: 1px solid #eee5ef;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(75, 43, 75, .05);
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .form-title {
+            color: #654568;
+            font-size: 16px;
+            font-weight: 800;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f0e9f0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #593b59;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .required {
+            color: #c65c8d;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid #e6dce9;
+            border-radius: 9px;
+            padding: 11px 13px;
+            font-size: 12px;
+            color: #593b59;
+            background: #fcfaff;
+            outline: none;
+            transition: .2s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #a65383;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(166, 83, 131, .08);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #b1a2b4;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .upload-area {
+            border: 1.5px dashed #cbb5d5;
+            border-radius: 12px;
+            background: #fcfaff;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .upload-area:hover {
+            background: #f6eff9;
+            border-color: #a65383;
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            color: #85559c;
+            margin-bottom: 8px;
+        }
+
+        .upload-area h4 {
+            font-size: 13px;
+            color: #654568;
+            margin-bottom: 5px;
+        }
+
+        .upload-area p {
+            font-size: 10px;
+            color: #a18fa2;
+        }
+
+        #eventImage {
+            display: none;
+        }
+
+        .preview-container {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .preview-container img {
+            max-width: 220px;
+            max-height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #eee5ef;
+        }
+
+        .remove-image {
+            display: block;
+            margin: 8px auto 0;
+            border: none;
+            background: #f7e8f0;
+            color: #a65383;
+            padding: 6px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .errors {
+            background: #fff0f2;
+            border: 1px solid #f2cbd5;
+            color: #a33d60;
+            border-radius: 9px;
+            padding: 12px 17px;
+            margin-bottom: 18px;
+            font-size: 12px;
+        }
+
+        .errors ul {
+            padding-right: 18px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            min-width: 150px;
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .save-btn {
+            background: #75427d;
+            color: white;
+            border: none;
+        }
+
+        .save-btn:hover {
+            background: #593b68;
+        }
+
+        .cancel-btn {
+            background: white;
+            border: 1px solid #d9c9df;
+            color: #704778;
+            text-align: center;
+        }
+
+        .sidebar {
+            width: 175px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #512d50, #713c68);
+            color: white;
+            padding: 17px 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            padding: 10px 0 22px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 10px 9px;
+            border-radius: 8px;
+            color: #f6edf5;
+            font-size: 11px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #a65383;
+            color: #fff;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,.17);
+        }
+
+        .sidebar-bottom a {
+            display: block;
+            padding: 10px 9px;
+            font-size: 11px;
+            color: #f6edf5;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 155px;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .dashboard {
+                flex-direction: column-reverse;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 10px;
+            }
+
+            .menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 17px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .cancel-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <main class="main">
+
+        <div class="page-heading">
+
+            <div class="heading-info">
+                <h2>
+                    <%= event && event.id ? 'تعديل الفعالية' : 'إضافة فعالية جديدة' %>
+                </h2>
+
+                <p>أدخل بيانات الفعالية لإضافتها </p>
+            </div>
+
+            <a href="/admin/events" class="back-btn">
+                العودة للفعاليات ←
+            </a>
+
+        </div>
+
+        <div class="form-card">
+
+            <h3 class="form-title">بيانات الفعالية</h3>
+
+            <% if (errors && errors.length > 0) { %>
+                <div class="errors">
+                    <ul>
+                        <% errors.forEach(error => { %>
+                            <li><%= error %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <form
+                action="<%= event && event.id
+                    ? '/admin/events/' + event.id + '/update'
+                    : '/admin/events' %>"
+                method="POST"
+            >
+
+                <input type="hidden" name="_token" value="<%= token %>">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label>اسم الفعالية <span class="required">*</span></label>
+
+                        <input
+                            type="text"
+                            name="title"
+                            placeholder="أدخل اسم الفعالية"
+                            value="<%= event?.title || '' %>"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>وصف الفعالية</label>
+
+                        <textarea
+                            name="description"
+                            placeholder="أدخل وصفاً مختصراً للفعالية"
+                            maxlength="2000"
+                        ><%= event?.description || '' %></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>تاريخ الفعالية <span class="required">*</span></label>
+
+                        <input
+                            type="date"
+                            name="date"
+                            value="<%= event?.date || '' %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>موقع الفعالية</label>
+
+                        <input
+                            type="text"
+                            name="location"
+                            placeholder="أدخل موقع الفعالية"
+                            value="<%= event?.location || '' %>"
+                            maxlength="120"
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>النادي المسؤول <span class="required">*</span></label>
+
+                        <select name="club_id" required>
+                            <option value="">اختر النادي</option>
+
+                            <% clubs.forEach(club => { %>
+                                <option
+                                    value="<%= club.id %>"
+                                    <%= Number(event?.club_id) === Number(club.id) ? 'selected' : '' %>
+                                >
+                                    <%= club.name %>
+                                </option>
+                            <% }) %>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventCategory">التصنيف</label>
+                        <select name="category" id="eventCategory">
+                            <% for (const [value, label] of categories) { %>
+                                <option value="<%= value %>" <%= value === (event?.category || 'other') ? 'selected' : '' %>><%= label %></option>
+                            <% } %>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>صورة الفعالية</label>
+                        <input type="hidden" name="image" id="eventImageData">
+                        <input type="hidden" name="removeImage" id="removeEventImage" value="0">
+                        <p id="imageError" role="alert" hidden></p>
+
+                        <label for="eventImage" class="upload-area">
+                            <div class="upload-icon">＋</div>
+                            <h4>اسحب الصورة هنا أو اضغط لاختيار ملف</h4>
+                            <p>الصيغ المدعومة: PNG - JPG - JPEG - WEBP</p>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="eventImage"
+                            accept="image/png,image/jpeg,image/webp"
+                        >
+
+                        <div class="preview-container" id="previewContainer" <%= event?.image ? 'style=display:block' : '' %>>
+                            <img id="imagePreview" src="<%= event?.image || '' %>" alt="معاينة صورة الفعالية">
+
+                            <button
+                                type="button"
+                                class="remove-image"
+                                onclick="removeImage()"
+                            >
+                                إزالة الصورة
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <a href="/admin/events" class="cancel-btn">
+                        إلغاء
+                    </a>
+
+                    <button type="submit" class="save-btn">
+                        <%= event && event.id ? 'حفظ التعديلات' : 'حفظ الفعالية' %>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <aside class="sidebar">
+
+     
+
+        <nav class="menu">
+            <a href="/admin/dashboard">الرئيسية</a>
+            <a href="/admin/events" class="active">إدارة الفعاليات</a>
+            <a href="/admin/registrations">التسجيلات</a>
+            
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/admin/settings">الإعدادات</a>
+            <a href="/logout">تسجيل الخروج</a>
+        </div>
+
+    </aside>
+
+</div>
+
+<script>
+    const imageInput = document.getElementById('eventImage');
+    const imageData = document.getElementById('eventImageData');
+    const removeImageValue = document.getElementById('removeEventImage');
+    const previewContainer = document.getElementById('previewContainer');
+    const imagePreview = document.getElementById('imagePreview');
+    const imageError = document.getElementById('imageError');
+    const saveButton = imageInput.form.querySelector('button[type="submit"]');
+    let imageRequest = 0;
+
+    const showImageError = (message) => {
+        imageError.textContent = message;
+        imageError.hidden = !message;
+    };
+
+    imageInput.addEventListener('change', async () => {
+        const file = imageInput.files[0];
+        if (!file) return;
+
+        const request = ++imageRequest;
+        showImageError('');
+        saveButton.disabled = true;
+        try {
+            if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                throw new Error('اختاري صورة PNG أو JPG أو WEBP لا يتجاوز حجمها 5 ميغابايت.');
+            }
+            const bitmap = await createImageBitmap(file);
+            let compressed = '';
+            try {
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                for (const size of [640, 480, 320]) {
+                    const scale = Math.min(1, size / Math.max(bitmap.width, bitmap.height));
+                    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+                    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+                    context.fillStyle = '#ffffff';
+                    context.fillRect(0, 0, canvas.width, canvas.height);
+                    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+                    compressed = canvas.toDataURL('image/jpeg', 0.65);
+                    if (compressed.length <= 60000) break;
+                }
+            } finally {
+                bitmap.close();
+            }
+            if (compressed.length > 60000) throw new Error('تعذر ضغط الصورة. اختاري صورة أصغر.');
+            if (request !== imageRequest) return;
+            imageData.value = compressed;
+            removeImageValue.value = '0';
+            imagePreview.src = compressed;
+            previewContainer.style.display = 'block';
+        } catch (error) {
+            if (request !== imageRequest) return;
+            showImageError(error.message);
+            imageInput.value = '';
+        } finally {
+            if (request === imageRequest) saveButton.disabled = false;
+        }
+    });
+
+    function removeImage() {
+        imageRequest++;
+        imageInput.value = '';
+        imageData.value = '';
+        removeImageValue.value = '1';
+        imagePreview.removeAttribute('src');
+        previewContainer.style.display = 'none';
+        showImageError('');
+        saveButton.disabled = false;
+    }
+</script>
+
+</body>
+</html>
